@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    container-name: audio-transcriber
+    volumes:
+      - ../:/app
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    command: bash

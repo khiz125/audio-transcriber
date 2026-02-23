@@ -24,7 +24,7 @@ CLI・API・Docker対応で、LPサイトや動画編集向けの字幕生成に
 ## 🔹 ディレクトリ構成（初期）
 
 ```text
-audio-caption/
+audio-transcriber/
 ├── app/                 # FastAPI アプリケーション
 │   ├── api/
 │   ├── core/
