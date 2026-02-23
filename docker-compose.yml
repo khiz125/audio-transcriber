@@ -1,9 +1,11 @@
 services:
   app:
-    build: .
-    container-name: audio-transcriber
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: audio-transcriber
     volumes:
-      - ../:/app
+      - ./:/app
     runtime: nvidia
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
