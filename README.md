@@ -31,7 +31,6 @@ audio-transcriber/
 │   ├── services/        # Whisperロジック
 │   └── main.py
 ├── cli/                 # CLI 用コード
-├── docker/
 ├── tests/
 ├── .gitignore
 ├── pyproject.toml
