@@ -1,24 +1,34 @@
-from fastapi import APIRouter, UploadFile, File
+from fastapi import APIRouter, HTTPException, UploadFile, File
 import tempfile
-from app.services.transcriber import Transcriber
+import os
+import torch
+from app.services.transcriber import get_transcriber
 
 router = APIRouter()
-transcriber = None
-
-def get_transcriber():
-    global transcriber
-    if transcriber is None:
-        print("Loading Whisper model...")
-        transcriber = Transcriber()
-    return transcriber
 
 @router.post("/transcribe")
 async def transcribe_audio(file: UploadFile = File(...)):
+    path = None
 
-    with tempfile.NamedTemporaryFile(delete=False) as tmp:
-        tmp.write(await file.read())
-        path = tmp.name
+    try:
+        with tempfile.NamedTemporaryFile(delete=False) as tmp:
+            tmp.write(await file.read())
+            path = tmp.name
 
-    t = get_transcriber()
-    result = t.transcribe(path)
-    return result
+        t = get_transcriber()
+        
+        try:
+            return t.transcribe(path)
+
+        except RuntimeError as e:
+            if "CUDA" in str(e):
+                torch.cuda.empty_cache()
+                return t.transcribe(path)
+            raise
+    
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+    finally:
+        if path and os.path.exists(path):
+            os.remove(path)

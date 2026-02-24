@@ -27,3 +27,8 @@ class Transcriber:
             "langage": info.language,
             "segments": result
         }
+
+_transcriber = Transcriber()
+
+def get_transcriber():
+    return _transcriber
