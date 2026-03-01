@@ -1,12 +1,16 @@
 import argparse
 import json
+from pathlib import Path
 
 from infrastructure.path_resolver import PathResolver
 from infrastructure.transcriber import WhisperTranscriber
 from usecase.transcribe_usecase import TranscribeUseCase
 
-def save_text(text: str, output: str):
-    with open(output, "w", encoding="utf-8") as f:
+def save_text(text: str, output_path: str):
+    path = Path(output_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(path, "w", encoding="utf-8") as f:
         f.write(text)
 
 def save_json(data, path):

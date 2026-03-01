@@ -7,13 +7,39 @@ class Segment:
     end: float
     text: str
 
+    def __post_init__(self) -> None:
+
+        if self.end < self.start:
+            raise ValueError("end must be larger than start")
+        self.text = text.strip()
+
+    @property
+    def duration(self) -> float:
+        return self.end - self.start
+
+    def shift(self, offset: float):
+        self.start += offset
+        self.end += offset
+
 
 @dataclass
-class TranscriptionResult:
-    def __init__(self, text, language, segments) -> None:
-        self.text = text
-        self.language = language
-        self.segments = segments
+class Transcription:
+    text: str = ""
+    language: str = ""
+    segments: List[segment] = None
+
+    def __post_init__(self) -> None:
+        if self.segments is None:
+            self.segments = []
+
+    def extend(self, other: "Transcription"):
+        self.segments.extend(other.segments)
+        if self.text:
+            self.text += " "
+        self.text += other.text
+
+        if not self.language and other.language:
+            self.language = other.language
 
     def to_text(self) -> str:
         return "\n".join([s.text for s in self.segments])
@@ -52,3 +78,9 @@ class TranscriptionResult:
         m = int((sec % 3600) // 60)
         s = sec % 60
         return f"{h:02}:{m:02}:{s:06.3f}".replace(".", ",")
+
+    def shift_time(self, offset: float):
+
+        for seg in self.segments:
+            seg.shift(offset)
+

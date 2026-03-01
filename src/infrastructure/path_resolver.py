@@ -1,5 +1,4 @@
 from pathlib import Path
-import os
 
 class PathResolver:
     SERCH_DIRS = [

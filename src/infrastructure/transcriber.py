@@ -1,5 +1,5 @@
 from faster_whisper import WhisperModel
-from domain.transcription import Segment, TranscriptionResult
+from domain.transcription import Segment, Transcription
 
 class WhisperTranscriber:
 
@@ -10,7 +10,7 @@ class WhisperTranscriber:
             compute_type="int8"
         )
 
-    def transcribe(self, audio_path: str) -> TranscriptionResult:
+    def transcribe(self, audio_path: str) -> Transcription:
         segments, info = self.model.transcribe(audio_path)
 
         segment_list = []
@@ -25,7 +25,7 @@ class WhisperTranscriber:
             )
             full_text.append(seg.text.strip())
 
-        return TranscriptionResult(
+        return Transcription(
             text="".join(full_text),
             language=info.language,
             segments=segment_list

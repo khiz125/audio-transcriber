@@ -1,0 +1,5 @@
+faster-whisper
+fastapi
+uvicorn
+typer
+python-multipart
